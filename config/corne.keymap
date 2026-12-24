@@ -69,6 +69,20 @@
                 <&macro_release>,
                 <&kp LCTRL>;
         };
+
+        // Switch layer and tell the PC to turn Plover output on/off
+        // (Hyprland binds Super+Shift+F11/F12 to do that)
+        steno_on: steno_on {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&to STENO &kp LG(LS(F11))>;
+        };
+
+        steno_off: steno_off {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&to DEF &kp LG(LS(F12))>;
+        };
     };
 
     combos {
@@ -92,11 +106,17 @@
             layers = <DEF NAV SYM ADJ EXTRA>;
         };
 
-        // Z + / toggles the steno layer on and off
-        steno {
-            bindings = <&tog STENO>;
+        // Z + / turns steno on from the base layer, and off from the steno layer
+        steno_enter {
+            bindings = <&steno_on>;
             key-positions = <25 34>;
-            layers = <DEF STENO>;
+            layers = <DEF>;
+        };
+
+        steno_exit {
+            bindings = <&steno_off>;
+            key-positions = <25 34>;
+            layers = <STENO>;
         };
     };
 
